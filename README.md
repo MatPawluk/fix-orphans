@@ -80,14 +80,12 @@ On the page the text looks exactly as before. The browser simply cannot break a 
 Both files contain the same fixed list of Polish words.
 
 ```text
-a, i, o, u, w, z, ze, że, za, na, do, od, po, bez, dla, przy, pod, nad, przed, między, mimo, około, przez, przeciwko, pomiędzy, wskutek, wobec, według, zamiast, spośród, wśród, oraz, albo, lub, ani, czy, niż, jak, gdy, jeśli, bo, więc, ale, lecz, jednak, chociaż, ponieważ, który, która, które, którymi, tego, tej, tym, tych, się, nie, tak, już, też, tylko, bardzo, jeszcze, może, tutaj, tam, gdzie, kiedy, dlaczego, jakże, przecież, również, właśnie, nawet, zawsze, nigdy, czasem, często, rzadko, zwykle, teraz, potem, wcześniej, później, dziś, jutro, wczoraj
+a, i, o, u, w, z, ze, że, za, na, do, od, po, bez, dla, przy, pod, nad, przed, między, mimo, około, ku, wobec, przeciw, przez, poprzez, we, jak, bo, czy, ale, lub, lecz, ani, zaś, gdyż, więc, jednak, te, ta, to, ten, ci, tę, tym, tej, tych, pan, pani
 ```
 
 ## Known limitations
 
 The browser script expects the page body to exist when it loads, so keep it near the end of the page as shown above.
-
-The word że is in the list, but the current pattern does not match it when it follows a space or starts a sentence. Treat that one entry as broken for now.
 
 The server side file works with regular expressions instead of an HTML parser. It protects code, preformatted text, scripts, styles, links and a few other elements, but attributes in other tags can still be changed. Look over the generated pages before you ship them.
 
@@ -99,8 +97,24 @@ The Eleventy and Next.js helpers in `fix-orphans-ssr.js` are not covered here. T
 
 `fix-orphans-ssr.js` contains `fixOrphansSSR`, the Astro integration and the helpers mentioned above.
 
+`fix-orphans.test.mjs` contains the test suite.
+
+`package.json` defines the test command and marks the package as private, so nothing gets published to npm by accident.
+
+`LICENSE` contains the full MIT License text.
+
 `README.md` is this file.
+
+## Tests
+
+Run the test suite with Node from the root of this repository.
+
+```bash
+npm test
+```
+
+The tests cover typical Polish sentences, the word że after a space and at the start of a sentence, consecutive short words and HTML with code that must stay unchanged.
 
 ## License
 
-This project is available under the MIT License.
+This project is available under the MIT License. See `LICENSE` for the full text.

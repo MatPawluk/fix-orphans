@@ -3,13 +3,23 @@
  * Build-time transformer dla Astro, Next.js, Eleventy
  */
 
-const CONJUNCTIONS = /\b(a|i|o|u|w|z|ze|że|za|na|do|od|po|bez|dla|przy|pod|nad|przed|między|mimo|około|ku|wobec|przeciw|przez|poprzez|we|jak|bo|czy|ale|lub|lecz|ani|zaś|gdyż|więc|jednak|te|ta|to|ten|ci|tę|tym|tej|tych|pan|pani)\s+(?=[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ])/gi;
+const CONJUNCTIONS = /(^|[\s([{„"'‘«>—–-])(a|i|o|u|w|z|ze|że|za|na|do|od|po|bez|dla|przy|pod|nad|przed|między|mimo|około|ku|wobec|przeciw|przez|poprzez|we|jak|bo|czy|ale|lub|lecz|ani|zaś|gdyż|więc|jednak|te|ta|to|ten|ci|tę|tym|tej|tych|pan|pani)\s+(?=[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ])/gi;
+
+function applyFix(text) {
+  let result = text;
+  let previous;
+  do {
+    previous = result;
+    result = result.replace(CONJUNCTIONS, (match, prefix, conj) => prefix + conj + '\u00A0');
+  } while (result !== previous);
+  return result;
+}
 
 function fixOrphansSSR(text, preserveTags = true) {
   if (!text || typeof text !== 'string') return text;
 
   if (!preserveTags) {
-    return text.replace(CONJUNCTIONS, (match, conj) => conj + '\u00A0');
+    return applyFix(text);
   }
 
   const SKIP_PATTERN = /<(code|pre|a|script|style|button|input|textarea)[^>]*>[\s\S]*?<\/\1>/gi;
@@ -21,13 +31,13 @@ function fixOrphansSSR(text, preserveTags = true) {
 
   while ((match = SKIP_PATTERN.exec(text)) !== null) {
     const beforeTag = text.slice(lastIndex, match.index);
-    segments.push(beforeTag.replace(CONJUNCTIONS, (m, conj) => conj + '\u00A0'));
+    segments.push(applyFix(beforeTag));
     segments.push(match[0]);
     lastIndex = SKIP_PATTERN.lastIndex;
   }
 
   const remaining = text.slice(lastIndex);
-  segments.push(remaining.replace(CONJUNCTIONS, (m, conj) => conj + '\u00A0'));
+  segments.push(applyFix(remaining));
 
   return segments.join('');
 }
