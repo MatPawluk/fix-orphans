@@ -8,7 +8,7 @@
   'use strict';
 
   const VERSION = '2.3';
-  const CONJUNCTIONS = /(^|[\s([{„"'‘«>—–-])(a|i|o|u|w|z|ze|że|za|na|do|od|po|bez|dla|przy|pod|nad|przed|między|mimo|około|ku|wobec|przeciw|przez|poprzez|we|jak|bo|czy|ale|lub|lecz|ani|zaś|gdyż|więc|jednak|te|ta|to|ten|ci|tę|tym|tej|tych|pan|pani)\s+(?=[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ])/gi;
+  const CONJUNCTIONS = /(^|[\s([{„"'‘«>—–-])(a|i|o|u|w|z|ze|że|za|na|do|od|po|bez|dla|przy|pod|nad|przed|między|mimo|około|ku|wobec|przeciw|przez|poprzez|we|jak|bo|czy|ale|lub|lecz|ani|zaś|gdyż|więc|jednak|te|ta|to|ten|ci|tę|tym|tej|tych|pan|pani)[ \t\r\n\f]+(?=[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ])/gi;
   const SKIP_TAGS = new Set(['CODE', 'PRE', 'SCRIPT', 'STYLE', 'A', 'BUTTON', 'INPUT', 'TEXTAREA']);
   const TARGET_SELECTORS = 'p,h1,h2,h3,h4,h5,h6,li,td,figcaption,blockquote';
 
